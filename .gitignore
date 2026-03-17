@@ -1,0 +1,8 @@
+# Compiled
+demo
+regres
+*.o
+
+# Generated images
+output.bmp
+output.png
