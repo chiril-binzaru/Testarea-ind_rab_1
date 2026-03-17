@@ -284,35 +284,50 @@ int main(int argc, char *argv[])
             if (is_internal_function(ident)) {
                 printf("[ OK ] %d %s => used internal function: %s\n",
                        count, ident, get_header(ident));
+                ok_count++;
             } else {
                 /* Check: prototyped */
-                if (is_prototyped(ident))
+                if (is_prototyped(ident)) {
                     printf("[ OK ] %s => prototyped\n", ident);
-                else
+                    ok_count++;
+                } else {
                     printf("[FAILED] %s => prototyped\n", ident);
+                    fail_count++;
+                }
 
                 /* Check: bodied (defined) */
-                if (is_bodied(ident))
+                if (is_bodied(ident)) {
                     printf("[ OK ] %s => bodied\n", ident);
-                else
+                    ok_count++;
+                } else {
                     printf("[FAILED] %s => bodied\n", ident);
+                    fail_count++;
+                }
 
                 /* Check: used */
-                if (is_used(ident) > 0)
+                if (is_used(ident) > 0) {
                     printf("[ OK ] %d %s => used\n", is_used(ident), ident);
-                else
+                    ok_count++;
+                } else {
                     printf("[FAILED] %s => used\n", ident);
+                    fail_count++;
+                }
             }
         } else {
             /* Variable analysis */
             const char *type = detect_type(ident);
-            if (type)
+            if (type) {
                 printf("[ OK ] %s => %s type\n", ident, type);
+                ok_count++;
+            }
 
-            if (is_initialized(ident))
+            if (is_initialized(ident)) {
                 printf("[ OK ] %s => initialized\n", ident);
-            else
+                ok_count++;
+            } else {
                 printf("[FAILED] %s => initialized\n", ident);
+                fail_count++;
+            }
         }
     }
 
